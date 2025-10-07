@@ -15,30 +15,7 @@ The implemented algorithms include:
 The objective is to minimize the makespan (total completion time) for different scheduling instances and benchmark the performance of the implemented algorithms.
 
 
-2. Folder Structure
--------------------
-
-
-Root Directory
-├── Code/
-│ ├── FSP_MetaHeuristics.ipynb # Main notebook 
-│ ├── FSP_MetaHeuristics.py # Python module for algorithm imports
-│ ├── visualization.ipynb # Real-time visualization and benchmarking
-│ ├── Utils.py # Utility functions (instance generation, makespan calc, etc.)
-│ ├── GenerateLatex.ipynb # Auto-generates LaTeX report sections
-│ ├── requirements.txt # Python dependencies
-│ └── pycache/ # Auto-generated compiled files
-│
-└── Documents/
-├── results.tex # LaTeX source for benchmark results
-├── results.pdf # Compiled report
-├── FSP_MetaHeuristics.html # Exported HTML version of main notebook
-└── flowshop_results.html # Interactive benchmarking report
-
----
-
-
-3. Code Directory
+2. Code Directory
 -----------------
 
 Description of files included in the "Code" folder:
@@ -69,7 +46,7 @@ Description of files included in the "Code" folder:
   Automatically generated directory containing compiled Python bytecode files to improve import speed.
 
 
-4. Documents Directory
+3. Documents Directory
 ----------------------
 
 Description of files included in the "Documents" folder:
@@ -85,7 +62,7 @@ Description of files included in the "Documents" folder:
   An interactive HTML report summarizing the results and performance of the algorithms after running all tests.
 
 
-5. Dependencies and Execution
+4. Dependencies and Execution
 -----------------------------
 
 To run the project, ensure all dependencies in `requirements.txt` are installed:
