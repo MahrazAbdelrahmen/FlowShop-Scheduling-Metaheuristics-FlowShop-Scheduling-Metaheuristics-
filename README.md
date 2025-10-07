@@ -1,7 +1,6 @@
 Flow Shop Scheduling Metaheuristics
 -----------------------------------
 
-Project Date: March 13, 2025
 
 
 1. Project Overview
@@ -99,12 +98,4 @@ Then, open and execute the notebooks in the following order:
 
 All results will be exported to the `Documents/` directory.
 
-
-6. Summary
-----------
-
-This project demonstrates how metaheuristic optimization methods such as Iterated Local Search, 
-Simulated Annealing, and Microcanonical Annealing can be applied effectively to the Flow Shop Scheduling Problem. 
-It provides a reproducible framework for experimentation, visualization, and reporting, enabling easy comparison 
-of algorithmic performance across multiple instances.
 
