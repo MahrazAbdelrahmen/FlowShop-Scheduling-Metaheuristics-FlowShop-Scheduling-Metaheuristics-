@@ -1,0 +1,5990 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[table]{xcolor}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{rotating}
+\geometry{margin=0.8in}
+\definecolor{primarycolor}{RGB}{41,128,185}
+\definecolor{secondarycolor}{RGB}{52,152,219}
+\definecolor{tertiarycolor}{RGB}{155,89,182}
+\definecolor{bestcolor}{RGB}{46,204,113}
+\definecolor{worstcolor}{RGB}{231,76,60}
+\definecolor{rowlight}{RGB}{245,248,250}
+\definecolor{separatorcolor}{RGB}{189,195,199}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\titleformat{\section}{\normalfont\Large\bfseries\color{primarycolor}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{secondarycolor}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2em}{1em}
+\titlespacing*{\subsection}{0pt}{1.5em}{0.75em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{primarycolor}{\textbf{Analyse de l'Ordonnancement Flow Shop}}}
+\fancyhead[R]{\textcolor{primarycolor}{\today}}
+\fancyfoot[C]{\textcolor{primarycolor}{Page \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primarycolor}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{primarycolor}\leaders\hrule height \footrulewidth\hfill}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tikzpicture}
+\fill[primarycolor] (0,0) rectangle (14,1);
+\fill[secondarycolor] (0,-6) rectangle (14,-5);
+\fill[white] (0,-5) rectangle (14,0);
+\node[scale=1.6, text=white] at (7,0.5) {\textbf{Analyse de l'Ordonnancement Flow Shop}};
+\node[scale=1.5] at (7,-2.5) {Évaluation de Performance des Meta-Heuristiques};
+\node[scale=1.2, text=primarycolor] at (7,-4) {\today};
+\end{tikzpicture}
+\vfill
+\end{titlepage}
+\renewcommand{\contentsname}{\textcolor{primarycolor}{\large Sommaire}}
+\tableofcontents
+\clearpage
+\section{Introduction}
+Ce rapport présente une analyse de différents algorithmes meta-heuristiques pour les problèmes d'Ordonnancement Flow Shop Chaque algorithme a été testé sur plusieurs instances de problèmes avec différentes configurations de tâches et de machines afin d'évaluer de manière complète leur performance et d'identifier les approches optimales pour des scénarios spécifiques.
+
+\subsection{Aperçu des Meta-Heuristiques}
+Les Meta-heuristiques suivantes ont été évaluées dans cette étude :
+\begin{itemize}[leftmargin=*]
+\item \textbf{ILS}
+\item \textbf{SA}
+\item \textbf{MA}
+\end{itemize}
+\subsection{Métriques d'Évaluation}
+Chaque meta-heuristique est évaluée principalement sur la base des métriques suivantes :
+\begin{itemize}[leftmargin=*]
+\item \textbf{Makespan} : Le temps d'achèvement de la dernière tâche dans l'ordonnancement.
+\item \textbf{RDP (\%)} : La différence en pourcentage entre le makespan de meta-heuristique et le makespan optimal.
+\end{itemize}
+\clearpage
+\section{Cas 1: 20 Tâches × 5 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 20 Tâches · 5 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 873654221}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1278 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1286 & 0.63\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1286 & 0.63\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 1278)}\label{tab:instance1_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.63)
+    (MA, 0.63)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance1_1}
+\end{figure}
+\subsection{Instance 2: Graine 379008056}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1359 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1365 & 0.44\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1365 & 0.44\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 1359)}\label{tab:instance1_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.44)
+    (MA, 0.44)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance1_2}
+\end{figure}
+\subsection{Instance 3: Graine 1866992158}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+SA & 1081 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+ILS & 1085 & 0.37\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1141 & 5.55\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 1081)}\label{tab:instance1_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={SA, ILS, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (SA, 0.00)
+    (ILS, 0.37)
+    (MA, 5.55)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance1_3}
+\end{figure}
+\subsection{Instance 4: Graine 216771124}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1293 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1309 & 1.24\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1325 & 2.47\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 1293)}\label{tab:instance1_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 1.24)
+    (MA, 2.47)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance1_4}
+\end{figure}
+\subsection{Instance 5: Graine 495070989}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1235 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1241 & 0.49\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1305 & 5.67\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 1235)}\label{tab:instance1_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.49)
+    (MA, 5.67)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance1_5}
+\end{figure}
+\subsection{Instance 6: Graine 402959317}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1195 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1224 & 2.43\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1224 & 2.43\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 1195)}\label{tab:instance1_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 2.43)
+    (MA, 2.43)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance1_6}
+\end{figure}
+\subsection{Instance 7: Graine 1369363414}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1239 & 0.41\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1251 & 1.38\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1259 & 2.03\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 1234)}\label{tab:instance1_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.41)
+    (SA, 1.38)
+    (MA, 2.03)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance1_7}
+\end{figure}
+\subsection{Instance 8: Graine 2021925980}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1206 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1206 & 0.00\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1223 & 1.41\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 1206)}\label{tab:instance1_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.00)
+    (MA, 1.41)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance1_8}
+\end{figure}
+\subsection{Instance 9: Graine 573109518}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1230 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1258 & 2.28\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1291 & 4.96\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 1230)}\label{tab:instance1_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 2.28)
+    (MA, 4.96)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance1_9}
+\end{figure}
+\subsection{Instance 10: Graine 88325120}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1108 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1127 & 1.71\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1151 & 3.88\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 1108)}\label{tab:instance1_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 1.71)
+    (MA, 3.88)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance1_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 1}}\\[0.5em]
+\textbf{Configuration:} 20 Tâches × 5 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 0.08\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 0.08\% \\
+\rowcolor{white} SA & 1.06\% \\
+\rowcolor{worstcolor!20} MA & 2.95\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 1}\label{tab:case1_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.08)
+    (SA, 1.06)
+    (MA, 2.95)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 1}\label{fig:gap_case1}
+\end{figure}
+\clearpage
+\section{Cas 2: 20 Tâches × 10 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 20 Tâches · 10 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 587595453}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1591 & 0.57\% & \textbf{MEILLEUR} \\
+\rowcolor{worstcolor!15}
+MA & 1680 & 6.19\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 1582)}\label{tab:instance2_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.57)
+    (MA, 6.19)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance2_1}
+\end{figure}
+\subsection{Instance 2: Graine 1401007982}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1659 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1695 & 2.17\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1729 & 4.22\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 1659)}\label{tab:instance2_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 2.17)
+    (MA, 4.22)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance2_2}
+\end{figure}
+\subsection{Instance 3: Graine 873136276}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1496 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1520 & 1.60\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1557 & 4.08\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 1496)}\label{tab:instance2_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 1.60)
+    (MA, 4.08)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance2_3}
+\end{figure}
+\subsection{Instance 4: Graine 268827376}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1378 & 0.07\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1393 & 1.16\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1439 & 4.50\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 1377)}\label{tab:instance2_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.07)
+    (SA, 1.16)
+    (MA, 4.50)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance2_4}
+\end{figure}
+\subsection{Instance 5: Graine 1634173168}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1425 & 0.42\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1477 & 4.09\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1502 & 5.85\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 1419)}\label{tab:instance2_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.42)
+    (SA, 4.09)
+    (MA, 5.85)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance2_5}
+\end{figure}
+\subsection{Instance 6: Graine 691823909}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1398 & 0.07\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1448 & 3.65\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1453 & 4.01\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 1397)}\label{tab:instance2_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.07)
+    (SA, 3.65)
+    (MA, 4.01)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance2_6}
+\end{figure}
+\subsection{Instance 7: Graine 73807235}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1484 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1526 & 2.83\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1562 & 5.26\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 1484)}\label{tab:instance2_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 2.83)
+    (MA, 5.26)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance2_7}
+\end{figure}
+\subsection{Instance 8: Graine 1273398721}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1547 & 0.59\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1550 & 0.78\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1609 & 4.62\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 1538)}\label{tab:instance2_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.59)
+    (SA, 0.78)
+    (MA, 4.62)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance2_8}
+\end{figure}
+\subsection{Instance 9: Graine 2065119309}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1606 & 0.82\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1645 & 3.26\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1647 & 3.39\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 1593)}\label{tab:instance2_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.82)
+    (SA, 3.26)
+    (MA, 3.39)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance2_9}
+\end{figure}
+\subsection{Instance 10: Graine 1672900551}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 1612 & 1.32\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 1616 & 1.57\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 1653 & 3.90\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 1591)}\label{tab:instance2_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.32)
+    (SA, 1.57)
+    (MA, 3.90)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance2_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 2}}\\[0.5em]
+\textbf{Configuration:} 20 Tâches × 10 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 0.39\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 0.39\% \\
+\rowcolor{white} SA & 2.35\% \\
+\rowcolor{worstcolor!20} MA & 4.60\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 2}\label{tab:case2_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.39)
+    (SA, 2.35)
+    (MA, 4.60)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 2}\label{fig:gap_case2}
+\end{figure}
+\clearpage
+\section{Cas 3: 20 Tâches × 20 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 20 Tâches · 20 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 479340445}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2306 & 0.39\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2362 & 2.83\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2407 & 4.79\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 2297)}\label{tab:instance3_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.39)
+    (SA, 2.83)
+    (MA, 4.79)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance3_1}
+\end{figure}
+\subsection{Instance 2: Graine 268827376}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2099 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2119 & 0.95\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2150 & 2.43\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 2099)}\label{tab:instance3_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.95)
+    (MA, 2.43)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance3_2}
+\end{figure}
+\subsection{Instance 3: Graine 1958948863}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2336 & 0.43\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2366 & 1.72\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2411 & 3.65\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 2326)}\label{tab:instance3_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.43)
+    (SA, 1.72)
+    (MA, 3.65)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance3_3}
+\end{figure}
+\subsection{Instance 4: Graine 918272953}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2235 & 0.54\% & \textbf{MEILLEUR} \\
+\rowcolor{worstcolor!15}
+MA & 2262 & 1.75\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 2223)}\label{tab:instance3_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.54)
+    (MA, 1.75)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance3_4}
+\end{figure}
+\subsection{Instance 5: Graine 555010963}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2296 & 0.22\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2340 & 2.14\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2397 & 4.63\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 2291)}\label{tab:instance3_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.22)
+    (SA, 2.14)
+    (MA, 4.63)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance3_5}
+\end{figure}
+\subsection{Instance 6: Graine 2010851491}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2228 & 0.09\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2229 & 0.13\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2349 & 5.53\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 2226)}\label{tab:instance3_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.09)
+    (SA, 0.13)
+    (MA, 5.53)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance3_6}
+\end{figure}
+\subsection{Instance 7: Graine 1519833303}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2278 & 0.22\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2303 & 1.32\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2362 & 3.92\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 2273)}\label{tab:instance3_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.22)
+    (SA, 1.32)
+    (MA, 3.92)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance3_7}
+\end{figure}
+\subsection{Instance 8: Graine 1748670931}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2206 & 0.27\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2238 & 1.73\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2249 & 2.23\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 2200)}\label{tab:instance3_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.27)
+    (SA, 1.73)
+    (MA, 2.23)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance3_8}
+\end{figure}
+\subsection{Instance 9: Graine 1923497586}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2242 & 0.22\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2277 & 1.79\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2312 & 3.35\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 2237)}\label{tab:instance3_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.22)
+    (SA, 1.79)
+    (MA, 3.35)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance3_9}
+\end{figure}
+\subsection{Instance 10: Graine 1829909967}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2180 & 0.09\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2209 & 1.42\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2277 & 4.55\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 2178)}\label{tab:instance3_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.09)
+    (SA, 1.42)
+    (MA, 4.55)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance3_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 3}}\\[0.5em]
+\textbf{Configuration:} 20 Tâches × 20 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 0.25\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 0.25\% \\
+\rowcolor{white} SA & 1.56\% \\
+\rowcolor{worstcolor!20} MA & 3.68\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 3}\label{tab:case3_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.25)
+    (SA, 1.56)
+    (MA, 3.68)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 3}\label{fig:gap_case3}
+\end{figure}
+\clearpage
+\section{Cas 4: 50 Tâches × 5 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 50 Tâches · 5 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 1328042058}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2724 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2733 & 0.33\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2733 & 0.33\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 2724)}\label{tab:instance4_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.33)
+    (MA, 0.33)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance4_1}
+\end{figure}
+\subsection{Instance 2: Graine 200382020}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2838 & 0.14\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2843 & 0.32\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2843 & 0.32\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 2834)}\label{tab:instance4_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.14)
+    (SA, 0.32)
+    (MA, 0.32)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance4_2}
+\end{figure}
+\subsection{Instance 3: Graine 496319842}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2621 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2621 & 0.00\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2640 & 0.72\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 2621)}\label{tab:instance4_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.00)
+    (MA, 0.72)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance4_3}
+\end{figure}
+\subsection{Instance 4: Graine 1203030903}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2762 & 0.40\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2782 & 1.13\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2782 & 1.13\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 2751)}\label{tab:instance4_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.40)
+    (SA, 1.13)
+    (MA, 1.13)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance4_4}
+\end{figure}
+\subsection{Instance 5: Graine 1730708564}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2864 & 0.03\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2864 & 0.03\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2868 & 0.17\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 2863)}\label{tab:instance4_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.03)
+    (SA, 0.03)
+    (MA, 0.17)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance4_5}
+\end{figure}
+\subsection{Instance 6: Graine 450926852}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2829 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2841 & 0.42\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2850 & 0.74\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 2829)}\label{tab:instance4_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.42)
+    (MA, 0.74)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance4_6}
+\end{figure}
+\subsection{Instance 7: Graine 1303135678}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2725 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2732 & 0.26\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2758 & 1.21\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 2725)}\label{tab:instance4_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.26)
+    (MA, 1.21)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance4_7}
+\end{figure}
+\subsection{Instance 8: Graine 1273398721}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2686 & 0.11\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2703 & 0.75\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2721 & 1.42\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 2683)}\label{tab:instance4_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.11)
+    (SA, 0.75)
+    (MA, 1.42)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance4_8}
+\end{figure}
+\subsection{Instance 9: Graine 587288402}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2561 & 0.35\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2576 & 0.94\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2576 & 0.94\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 2552)}\label{tab:instance4_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.35)
+    (SA, 0.94)
+    (MA, 0.94)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance4_9}
+\end{figure}
+\subsection{Instance 10: Graine 248421594}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2782 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2789 & 0.25\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2790 & 0.29\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 2782)}\label{tab:instance4_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.25)
+    (MA, 0.29)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance4_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 4}}\\[0.5em]
+\textbf{Configuration:} 50 Tâches × 5 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 0.10\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 0.10\% \\
+\rowcolor{white} SA & 0.44\% \\
+\rowcolor{worstcolor!20} MA & 0.73\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 4}\label{tab:case4_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.10)
+    (SA, 0.44)
+    (MA, 0.73)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 4}\label{fig:gap_case4}
+\end{figure}
+\clearpage
+\section{Cas 5: 50 Tâches × 10 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 50 Tâches · 10 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 1958948863}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3069 & 2.61\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3134 & 4.78\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3135 & 4.81\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 2991)}\label{tab:instance5_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.61)
+    (SA, 4.78)
+    (MA, 4.81)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance5_1}
+\end{figure}
+\subsection{Instance 2: Graine 575633267}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2944 & 2.69\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3021 & 5.37\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3032 & 5.76\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 2867)}\label{tab:instance5_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.69)
+    (SA, 5.37)
+    (MA, 5.76)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance5_2}
+\end{figure}
+\subsection{Instance 3: Graine 655816003}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2906 & 2.36\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2965 & 4.44\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 2986 & 5.18\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 2839)}\label{tab:instance5_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.36)
+    (SA, 4.44)
+    (MA, 5.18)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance5_3}
+\end{figure}
+\subsection{Instance 4: Graine 1977864101}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3100 & 1.21\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3139 & 2.48\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3189 & 4.11\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 3063)}\label{tab:instance5_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.21)
+    (SA, 2.48)
+    (MA, 4.11)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance5_4}
+\end{figure}
+\subsection{Instance 5: Graine 93805469}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3061 & 2.86\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3071 & 3.19\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3160 & 6.18\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 2976)}\label{tab:instance5_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.86)
+    (SA, 3.19)
+    (MA, 6.18)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance5_5}
+\end{figure}
+\subsection{Instance 6: Graine 1803345551}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3066 & 2.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3178 & 5.72\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3178 & 5.72\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 3006)}\label{tab:instance5_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.00)
+    (SA, 5.72)
+    (MA, 5.72)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance5_6}
+\end{figure}
+\subsection{Instance 7: Graine 49612559}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3140 & 1.52\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3275 & 5.88\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3277 & 5.95\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 3093)}\label{tab:instance5_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.52)
+    (SA, 5.88)
+    (MA, 5.95)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance5_7}
+\end{figure}
+\subsection{Instance 8: Graine 1899802599}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3065 & 0.92\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3079 & 1.38\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3123 & 2.83\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 3037)}\label{tab:instance5_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.92)
+    (SA, 1.38)
+    (MA, 2.83)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance5_8}
+\end{figure}
+\subsection{Instance 9: Graine 2013025619}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 2918 & 0.72\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 2970 & 2.52\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3002 & 3.62\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 2897)}\label{tab:instance5_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.72)
+    (SA, 2.52)
+    (MA, 3.62)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance5_9}
+\end{figure}
+\subsection{Instance 10: Graine 578962478}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3131 & 2.15\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3173 & 3.52\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3257 & 6.26\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 3065)}\label{tab:instance5_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.15)
+    (SA, 3.52)
+    (MA, 6.26)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance5_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 5}}\\[0.5em]
+\textbf{Configuration:} 50 Tâches × 10 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 1.90\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 1.90\% \\
+\rowcolor{white} SA & 3.93\% \\
+\rowcolor{worstcolor!20} MA & 5.04\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 5}\label{tab:case5_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.90)
+    (SA, 3.93)
+    (MA, 5.04)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 5}\label{fig:gap_case5}
+\end{figure}
+\clearpage
+\section{Cas 6: 50 Tâches × 20 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 50 Tâches · 20 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 1539989115}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3970 & 3.12\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 4033 & 4.75\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 4082 & 6.03\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 3850)}\label{tab:instance6_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.12)
+    (SA, 4.75)
+    (MA, 6.03)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance6_1}
+\end{figure}
+\subsection{Instance 2: Graine 691823909}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3827 & 3.32\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3909 & 5.53\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3921 & 5.86\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 3704)}\label{tab:instance6_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.32)
+    (SA, 5.53)
+    (MA, 5.86)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance6_2}
+\end{figure}
+\subsection{Instance 3: Graine 655816003}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3800 & 5.47\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3887 & 7.88\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3927 & 8.99\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 3603)}\label{tab:instance6_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 5.47)
+    (SA, 7.88)
+    (MA, 8.99)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance6_3}
+\end{figure}
+\subsection{Instance 4: Graine 1315102446}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3873 & 3.75\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3952 & 5.87\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3969 & 6.32\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 3733)}\label{tab:instance6_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.75)
+    (SA, 5.87)
+    (MA, 6.32)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance6_4}
+\end{figure}
+\subsection{Instance 5: Graine 1949668355}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+SA & 3758 & 5.15\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+ILS & 3771 & 5.51\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3835 & 7.30\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 3574)}\label{tab:instance6_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={SA, ILS, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (SA, 5.15)
+    (ILS, 5.51)
+    (MA, 7.30)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance6_5}
+\end{figure}
+\subsection{Instance 6: Graine 1923497586}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3783 & 2.83\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3899 & 5.98\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3914 & 6.39\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 3679)}\label{tab:instance6_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.83)
+    (SA, 5.98)
+    (MA, 6.39)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance6_6}
+\end{figure}
+\subsection{Instance 7: Graine 1805594913}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3804 & 2.70\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3884 & 4.86\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3952 & 6.70\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 3704)}\label{tab:instance6_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 2.70)
+    (SA, 4.86)
+    (MA, 6.70)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance6_7}
+\end{figure}
+\subsection{Instance 8: Graine 1861070898}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3804 & 3.06\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3838 & 3.98\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3938 & 6.69\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 3691)}\label{tab:instance6_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.06)
+    (SA, 3.98)
+    (MA, 6.69)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance6_8}
+\end{figure}
+\subsection{Instance 9: Graine 715643788}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3839 & 4.60\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3917 & 6.73\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 3952 & 7.68\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 3670)}\label{tab:instance6_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 4.60)
+    (SA, 6.73)
+    (MA, 7.68)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance6_9}
+\end{figure}
+\subsection{Instance 10: Graine 464843328}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 3882 & 3.35\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 3998 & 6.44\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 4079 & 8.60\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 3756)}\label{tab:instance6_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.35)
+    (SA, 6.44)
+    (MA, 8.60)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance6_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 6}}\\[0.5em]
+\textbf{Configuration:} 50 Tâches × 20 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 3.77\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 3.77\% \\
+\rowcolor{white} SA & 5.72\% \\
+\rowcolor{worstcolor!20} MA & 7.06\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 6}\label{tab:case6_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.77)
+    (SA, 5.72)
+    (MA, 7.06)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 6}\label{fig:gap_case6}
+\end{figure}
+\clearpage
+\section{Cas 7: 100 Tâches × 5 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 100 Tâches · 5 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 896678084}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5493 & 0.00\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5519 & 0.47\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5519 & 0.47\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 5493)}\label{tab:instance7_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.00)
+    (SA, 0.47)
+    (MA, 0.47)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance7_1}
+\end{figure}
+\subsection{Instance 2: Graine 1179439976}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5284 & 0.30\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5284 & 0.30\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5348 & 1.52\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 5268)}\label{tab:instance7_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.30)
+    (SA, 0.30)
+    (MA, 1.52)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance7_2}
+\end{figure}
+\subsection{Instance 3: Graine 1122278347}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5193 & 0.35\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5219 & 0.85\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5219 & 0.85\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 5175)}\label{tab:instance7_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.35)
+    (SA, 0.85)
+    (MA, 0.85)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance7_3}
+\end{figure}
+\subsection{Instance 4: Graine 416756875}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5023 & 0.18\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5023 & 0.18\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5023 & 0.18\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 5014)}\label{tab:instance7_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.18)
+    (SA, 0.18)
+    (MA, 0.18)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance7_4}
+\end{figure}
+\subsection{Instance 5: Graine 267829958}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5253 & 0.06\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5261 & 0.21\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5266 & 0.30\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 5250)}\label{tab:instance7_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.06)
+    (SA, 0.21)
+    (MA, 0.30)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance7_5}
+\end{figure}
+\subsection{Instance 6: Graine 1835213917}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5139 & 0.08\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5139 & 0.08\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5139 & 0.08\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 5135)}\label{tab:instance7_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.08)
+    (SA, 0.08)
+    (MA, 0.08)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance7_6}
+\end{figure}
+\subsection{Instance 7: Graine 1328833962}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5252 & 0.11\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5259 & 0.25\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5259 & 0.25\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 5246)}\label{tab:instance7_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.11)
+    (SA, 0.25)
+    (MA, 0.25)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance7_7}
+\end{figure}
+\subsection{Instance 8: Graine 1418570761}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5098 & 0.08\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5098 & 0.08\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5120 & 0.51\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 5094)}\label{tab:instance7_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.08)
+    (SA, 0.08)
+    (MA, 0.51)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance7_8}
+\end{figure}
+\subsection{Instance 9: Graine 161033112}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5465 & 0.31\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5485 & 0.68\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5489 & 0.75\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 5448)}\label{tab:instance7_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.31)
+    (SA, 0.68)
+    (MA, 0.75)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance7_9}
+\end{figure}
+\subsection{Instance 10: Graine 304212574}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5341 & 0.36\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5341 & 0.36\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5341 & 0.36\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 5322)}\label{tab:instance7_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.36)
+    (SA, 0.36)
+    (MA, 0.36)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance7_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 7}}\\[0.5em]
+\textbf{Configuration:} 100 Tâches × 5 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 0.18\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 0.18\% \\
+\rowcolor{white} SA & 0.35\% \\
+\rowcolor{worstcolor!20} MA & 0.53\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 7}\label{tab:case7_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.18)
+    (SA, 0.35)
+    (MA, 0.53)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 7}\label{fig:gap_case7}
+\end{figure}
+\clearpage
+\section{Cas 8: 100 Tâches × 10 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 100 Tâches · 10 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 1539989115}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5805 & 0.61\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5846 & 1.32\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5846 & 1.32\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 5770)}\label{tab:instance8_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.61)
+    (SA, 1.32)
+    (MA, 1.32)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance8_1}
+\end{figure}
+\subsection{Instance 2: Graine 655816003}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5400 & 0.95\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5431 & 1.53\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5453 & 1.94\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 5349)}\label{tab:instance8_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.95)
+    (SA, 1.53)
+    (MA, 1.94)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance8_2}
+\end{figure}
+\subsection{Instance 3: Graine 960914243}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5745 & 1.22\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5801 & 2.20\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5824 & 2.61\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 5676)}\label{tab:instance8_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.22)
+    (SA, 2.20)
+    (MA, 2.61)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance8_3}
+\end{figure}
+\subsection{Instance 4: Graine 1915696806}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5836 & 0.95\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5905 & 2.14\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5927 & 2.53\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 5781)}\label{tab:instance8_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.95)
+    (SA, 2.14)
+    (MA, 2.53)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance8_4}
+\end{figure}
+\subsection{Instance 5: Graine 2013025619}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5513 & 0.84\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5559 & 1.68\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5679 & 3.88\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 5467)}\label{tab:instance8_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.84)
+    (SA, 1.68)
+    (MA, 3.88)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance8_5}
+\end{figure}
+\subsection{Instance 6: Graine 1168140026}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5308 & 0.09\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5375 & 1.36\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5375 & 1.36\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 5303)}\label{tab:instance8_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.09)
+    (SA, 1.36)
+    (MA, 1.36)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance8_6}
+\end{figure}
+\subsection{Instance 7: Graine 1923497586}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5634 & 0.70\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5704 & 1.95\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5704 & 1.95\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 5595)}\label{tab:instance8_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.70)
+    (SA, 1.95)
+    (MA, 1.95)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance8_7}
+\end{figure}
+\subsection{Instance 8: Graine 167698528}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5695 & 1.39\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5760 & 2.55\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5760 & 2.55\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 5617)}\label{tab:instance8_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.39)
+    (SA, 2.55)
+    (MA, 2.55)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance8_8}
+\end{figure}
+\subsection{Instance 9: Graine 1528387973}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5936 & 1.11\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6026 & 2.64\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6032 & 2.74\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 5871)}\label{tab:instance8_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.11)
+    (SA, 2.64)
+    (MA, 2.74)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance8_9}
+\end{figure}
+\subsection{Instance 10: Graine 993794175}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 5903 & 0.99\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 5903 & 0.99\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 5918 & 1.25\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 10 (Makespan optimal: 5845)}\label{tab:instance8_10}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 10},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.99)
+    (SA, 0.99)
+    (MA, 1.25)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 10}\label{fig:gap_instance8_10}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 8}}\\[0.5em]
+\textbf{Configuration:} 100 Tâches × 10 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 0.88\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 0.88\% \\
+\rowcolor{white} SA & 1.84\% \\
+\rowcolor{worstcolor!20} MA & 2.21\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 8}\label{tab:case8_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 0.88)
+    (SA, 1.84)
+    (MA, 2.21)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 8}\label{fig:gap_case8}
+\end{figure}
+\clearpage
+\section{Cas 9: 100 Tâches × 20 Machines}
+\begin{center}
+\begin{tikzpicture}
+\node[fill=primarycolor!20, minimum width=\textwidth, minimum height=0.8cm, rounded corners=3pt, text=primarycolor] {\textbf{Configuration:} 100 Tâches · 20 Machines};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\subsection{Instance 1: Graine 450926852}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6467 & 4.27\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6480 & 4.48\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6541 & 5.47\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 1 (Makespan optimal: 6202)}\label{tab:instance9_1}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 1},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 4.27)
+    (SA, 4.48)
+    (MA, 5.47)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 1}\label{fig:gap_instance9_1}
+\end{figure}
+\subsection{Instance 2: Graine 1462772409}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6421 & 3.85\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6523 & 5.50\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6523 & 5.50\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 2 (Makespan optimal: 6183)}\label{tab:instance9_2}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 2},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.85)
+    (SA, 5.50)
+    (MA, 5.50)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 2}\label{fig:gap_instance9_2}
+\end{figure}
+\subsection{Instance 3: Graine 1021685265}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+SA & 6462 & 3.36\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+ILS & 6508 & 4.09\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6639 & 6.19\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 3 (Makespan optimal: 6252)}\label{tab:instance9_3}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 3},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={SA, ILS, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (SA, 3.36)
+    (ILS, 4.09)
+    (MA, 6.19)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 3}\label{fig:gap_instance9_3}
+\end{figure}
+\subsection{Instance 4: Graine 83696007}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6492 & 3.81\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6543 & 4.62\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6557 & 4.84\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 4 (Makespan optimal: 6254)}\label{tab:instance9_4}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 4},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.81)
+    (SA, 4.62)
+    (MA, 4.84)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 4}\label{fig:gap_instance9_4}
+\end{figure}
+\subsection{Instance 5: Graine 508154254}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6556 & 3.83\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6670 & 5.64\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6695 & 6.03\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 5 (Makespan optimal: 6314)}\label{tab:instance9_5}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 5},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.83)
+    (SA, 5.64)
+    (MA, 6.03)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 5}\label{fig:gap_instance9_5}
+\end{figure}
+\subsection{Instance 6: Graine 1861070898}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6602 & 4.28\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6654 & 5.10\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6664 & 5.26\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 6 (Makespan optimal: 6331)}\label{tab:instance9_6}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 6},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 4.28)
+    (SA, 5.10)
+    (MA, 5.26)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 6}\label{fig:gap_instance9_6}
+\end{figure}
+\subsection{Instance 7: Graine 26482542}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6536 & 3.98\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6632 & 5.50\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6632 & 5.50\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 7 (Makespan optimal: 6286)}\label{tab:instance9_7}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 7},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 3.98)
+    (SA, 5.50)
+    (MA, 5.50)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 7}\label{fig:gap_instance9_7}
+\end{figure}
+\subsection{Instance 8: Graine 444956424}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6636 & 4.88\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6739 & 6.51\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6739 & 6.51\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 8 (Makespan optimal: 6327)}\label{tab:instance9_8}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 8},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 4.88)
+    (SA, 6.51)
+    (MA, 6.51)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 8}\label{fig:gap_instance9_8}
+\end{figure}
+\subsection{Instance 9: Graine 2115448041}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{Makespan}} & \textcolor{white}{\textbf{RDP (\%)}} & \textcolor{white}{\textbf{Classement}} \\
+\hline
+\rowcolor{bestcolor!15}
+ILS & 6527 & 4.85\% & \textbf{MEILLEUR} \\
+\rowcolor{white}
+SA & 6671 & 7.16\% & 2 \\
+\rowcolor{worstcolor!15}
+MA & 6677 & 7.26\% & \textbf{PIRE} \\
+\hline
+\end{tabular}
+\caption{Résultats pour l'Instance 9 (Makespan optimal: 6225)}\label{tab:instance9_9}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Comparaison des RDP pour l'Instance 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny, text=black},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.4\textwidth,
+    bar width=15pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 4.85)
+    (SA, 7.16)
+    (MA, 7.26)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP pour l'Instance 9}\label{fig:gap_instance9_9}
+\end{figure}
+\subsection{Résumé du Cas}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=primarycolor, thick, fill=primarycolor!5, rounded corners, inner sep=10pt, minimum width=0.9\textwidth] {
+\begin{minipage}{0.9\textwidth}
+\textbf{\large\textcolor{primarycolor}{Résumé du Cas 9}}\\[0.5em]
+\textbf{Configuration:} 100 Tâches × 20 Machines\\[0.5em]
+\textbf{Meilleure Meta-Heuristique:} ILS (RDP Moyen: 4.21\%)\\[0.5em]
+\end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 4.21\% \\
+\rowcolor{white} SA & 5.32\% \\
+\rowcolor{worstcolor!20} MA & 5.84\% \\
+\hline
+\end{tabular}
+\caption{Résumé de performance pour le Cas 9}\label{tab:case9_summary}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen (\%) par Meta-Heuristique pour le Cas 9},
+    title style={font=\bfseries, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.5\textwidth,
+    bar width=18pt,
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 4.21)
+    (SA, 5.32)
+    (MA, 5.84)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison des RDP moyens pour le Cas 9}\label{fig:gap_case9}
+\end{figure}
+\clearpage
+\begin{center}
+\begin{tikzpicture}
+\fill[primarycolor] (0,0) rectangle (\textwidth,0.5);
+\node[text=white, font=\Large\bfseries, midway] at (\textwidth/2,0.25) {ANALYSE GLOBALE DE PERFORMANCE};
+\end{tikzpicture}
+\end{center}
+\section{Analyse Globale de Performance}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Meta-Heuristique}} & \textcolor{white}{\textbf{RDP Moyen (\%)}} \\
+\hline
+\rowcolor{bestcolor!20} ILS & 1.27\% \\
+\rowcolor{white} SA & 2.49\% \\
+\rowcolor{worstcolor!20} MA & 3.60\% \\
+\hline
+\end{tabularx}
+\caption{Classement global de performance par RDP moyen}\label{tab:overall_ranking}
+\end{table}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={RDP Moyen Global (\%) par Meta-Heuristique},
+    title style={font=\bfseries\Large, text=primarycolor},
+    xlabel={Meta-Heuristique},
+    ylabel={RDP Moyen (\%)},
+    symbolic x coords={ILS, SA, MA},
+    xtick=data,
+    ymin=0,
+    enlarge y limits={upper, value=0.2},
+    nodes near coords style={font=\tiny\bfseries},
+    every node near coord/.append style={rotate=90, anchor=west},
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    x tick label style={rotate=45, anchor=east, font=\small},
+    width=0.9\textwidth,
+    height=0.6\textwidth,
+    bar width=20pt,
+    ymajorgrids=true,
+    grid style=dotted,
+    axis lines=left,
+    major grid style={line width=.2pt,draw=gray!50},
+    cycle list={
+        {fill=bestcolor, draw=black, very thick},
+        {fill={rgb,255:red,138;green,140;blue,86}, draw=black, very thick},
+        {fill=worstcolor, draw=black, very thick},
+    },
+]
+\addplot coordinates {
+    (ILS, 1.27)
+    (SA, 2.49)
+    (MA, 3.60)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparaison globale des RDP moyens pour tous les cas de test}\label{fig:overall_RDP}
+\end{figure}
+\section{Recommandations Spécifiques au Cas}
+Sur la base de l'analyse de chaque cas, nous pouvons faire les recommandations suivantes pour la sélection optimale de la meta-heuristique :
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\rowcolor{primarycolor}
+\textcolor{white}{\textbf{Cas}} & \textcolor{white}{\textbf{Configuration}} & \textcolor{white}{\textbf{Meta-Heuristique Recommandée}} \\
+\hline
+\rowcolor{white} Cas 1 & 20 Jobs × 5 Machines & ILS \\
+\rowcolor{rowlight} Cas 2 & 20 Jobs × 10 Machines & ILS \\
+\rowcolor{white} Cas 3 & 20 Jobs × 20 Machines & ILS \\
+\rowcolor{rowlight} Cas 4 & 50 Jobs × 5 Machines & ILS \\
+\rowcolor{white} Cas 5 & 50 Jobs × 10 Machines & ILS \\
+\rowcolor{rowlight} Cas 6 & 50 Jobs × 20 Machines & ILS \\
+\rowcolor{white} Cas 7 & 100 Jobs × 5 Machines & ILS \\
+\rowcolor{rowlight} Cas 8 & 100 Jobs × 10 Machines & ILS \\
+\rowcolor{white} Cas 9 & 100 Jobs × 20 Machines & ILS \\
+\hline
+\end{tabularx}
+\caption{Meta-Heuristiques recommandées par configuration de problème}\label{tab:recommendations}
+\end{table}
+\section{Conclusion}
+Cette analyse complète des meta-heuristiques d'ordonnancement en flow shop a évalué la performance de plusieurs algorithmes sur une variété de configurations de jobs et de machines. Les résultats démontrent que :
+
+\begin{itemize}[leftmargin=*]
+\item La performance des meta-heuristiques varie significativement en fonction des caractéristiques du problème, en particulier le nombre de jobs et de machines.
+
+\item Pour des configurations de problèmes spécifiques, des meta-heuristiques spécialisées peuvent surpasser les algorithmes généralistes.
+\end{itemize}
+
+Ces résultats fournissent des orientations précieuses pour les praticiens dans la sélection des techniques d'ordonnancement appropriées en fonction de leurs exigences opérationnelles spécifiques et de leurs contraintes.
+\end{document}
