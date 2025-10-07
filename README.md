@@ -18,22 +18,24 @@ The objective is to minimize the makespan (total completion time) for different 
 2. Folder Structure
 -------------------
 
+
 Root Directory
-│
 ├── Code/
-│   ├── FSP_MetaHeuristics.ipynb
-│   ├── FSP_MetaHeuristics.py
-│   ├── visualization.ipynb
-│   ├── Utils.py
-│   ├── GenerateLatex.ipynb
-│   ├── requirements.txt
-│   └── __pycache__/
+│ ├── FSP_MetaHeuristics.ipynb # Main notebook 
+│ ├── FSP_MetaHeuristics.py # Python module for algorithm imports
+│ ├── visualization.ipynb # Real-time visualization and benchmarking
+│ ├── Utils.py # Utility functions (instance generation, makespan calc, etc.)
+│ ├── GenerateLatex.ipynb # Auto-generates LaTeX report sections
+│ ├── requirements.txt # Python dependencies
+│ └── pycache/ # Auto-generated compiled files
 │
 └── Documents/
-    ├── results.tex
-    ├── results.pdf
-    ├── FSP_MetaHeuristics.html
-    └── flowshop_results.html
+├── results.tex # LaTeX source for benchmark results
+├── results.pdf # Compiled report
+├── FSP_MetaHeuristics.html # Exported HTML version of main notebook
+└── flowshop_results.html # Interactive benchmarking report
+
+---
 
 
 3. Code Directory
